@@ -89,7 +89,8 @@ jobs:
           mkdir -p app/src/main
           cat > app/src/main/AndroidManifest.xml <<'EOF_FILE_4'
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:tools="http://schemas.android.com/tools">
 
               <queries>
                   <intent>
@@ -98,6 +99,7 @@ jobs:
               </queries>
 
               <application
+                  tools:replace="android:label,android:allowBackup,android:theme"
                   android:allowBackup="true"
                   android:label="TTS Maker"
                   android:theme="@android:style/Theme.Material.Light.DarkActionBar">
